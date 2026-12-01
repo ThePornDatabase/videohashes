@@ -28,16 +28,12 @@ macos-arm64:
 	GOOS=darwin GOARCH=arm64 EXTRA_LDFLAGS='-extldflags=-static -s -w' \
 		go build -o dist/videohashes-arm64-macos ./cmd/videohashes
 
-windows-arm:
-	GOOS=windows GOARCH=arm EXTRA_LDFLAGS='-extldflags=-static -s -w' \
-		go build -o dist/videohashes-arm.exe ./cmd/videohashes
-
 linux-arm:
 	GOOS=linux GOARCH=arm EXTRA_LDFLAGS='-extldflags=-static -s -w' \
 		go build -o dist/videohashes-arm-linux ./cmd/videohashes
 
 
-build: windows-amd64 linux-amd64 macos-amd64 windows-arm64 linux-arm64 macos-arm64 windows-arm linux-arm
+build: windows-amd64 linux-amd64 macos-amd64 windows-arm64 linux-arm64 macos-arm64 linux-arm
 
 # duration
 
@@ -65,15 +61,11 @@ duration-macos-arm64:
 	GOOS=darwin GOARCH=arm64 EXTRA_LDFLAGS='-extldflags=-static -s -w' \
 		go build -o dist/duration-arm64-macos ./cmd/duration
 
-duration-windows-arm:
-	GOOS=windows GOARCH=arm EXTRA_LDFLAGS='-extldflags=-static -s -w' \
-		go build -o dist/duration-arm.exe ./cmd/duration
-
 duration-linux-arm:
 	GOOS=linux GOARCH=arm EXTRA_LDFLAGS='-extldflags=-static -s -w' \
 		go build -o dist/duration-arm-linux ./cmd/duration
 
-duration-build: duration-windows-amd64 duration-linux-amd64 duration-macos-amd64 duration-windows-arm64 duration-linux-arm64 duration-macos-arm64 duration-windows-arm duration-linux-arm
+duration-build: duration-windows-amd64 duration-linux-amd64 duration-macos-amd64 duration-windows-arm64 duration-linux-arm64 duration-macos-arm64 duration-linux-arm
 
 # phashcompare
 
@@ -101,14 +93,9 @@ phashcompare-macos-arm64:
 	GOOS=darwin GOARCH=arm64 EXTRA_LDFLAGS='-extldflags=-static -s -w' \
 		go build -o dist/phashcompare-arm64-macos ./cmd/phashcompare
 
-
-phashcompare-windows-arm:
-	GOOS=windows GOARCH=arm EXTRA_LDFLAGS='-extldflags=-static -s -w' \
-		go build -o dist/phashcompare-arm.exe ./cmd/phashcompare
-
 phashcompare-linux-arm:
 	GOOS=linux GOARCH=arm EXTRA_LDFLAGS='-extldflags=-static -s -w' \
 		go build -o dist/phashcompare-arm-linux ./cmd/phashcompare
 
 
-phashcompare-build: phashcompare-windows-amd64 phashcompare-linux-amd64 phashcompare-macos-amd64 phashcompare-windows-arm64 phashcompare-linux-arm64 phashcompare-macos-arm64 phashcompare-windows-arm phashcompare-linux-arm
+phashcompare-build: phashcompare-windows-amd64 phashcompare-linux-amd64 phashcompare-macos-amd64 phashcompare-windows-arm64 phashcompare-linux-arm64 phashcompare-macos-arm64 phashcompare-linux-arm
